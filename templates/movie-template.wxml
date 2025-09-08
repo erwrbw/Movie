@@ -1,0 +1,41 @@
+<!-- 电影描述 -->
+<template name="movie_subject">
+  <view class="subject">
+    <!-- 分类名称 + 更多导航 -->
+    <view class="subject_top">
+      <text class="title">{{item.subjectTitle}}</text>
+      <navigator url="/pages/more-movie/index?title={{item.subjectTitle}}" class="lookMore">查看更多</navigator>
+    </view>
+    <!-- 电影列表 -->
+    <scroll-view class="movieList" scroll-x="true">
+      <block wx:for="{{item.movieList}}" wx:key="index">
+        <!--这里需要注意:由于{{}}中不能使用item.xxx去获取数据，所以这里使用Es6语法将item对象中的key值展开，下面星星模板中使用的时候就可以直接使用key来获取数据-->
+        <template is="movieItem" data="{{...item}}"/>
+      </block>
+    </scroll-view>
+  </view>
+</template>
+
+<!-- 电影列表 -->
+<template name="movieItem">
+  <navigator class="movie_item" url="/pages/detail/index?id={{id}}">
+    <view class="movie_img">
+      <image src="{{movie_img}}"/>
+    </view>
+    <view class="name">{{name}}</view>
+    <template is="star" data="{{rate}}"/>
+  </navigator>
+</template>
+
+<!-- 评分星数 -->
+<wxs src="../wxs/star.wxs" module="starUtil"/>
+<template name="star">
+  <view class="star_box">
+    <view class="stars">
+      <block wx:for="{{starUtil.formatRate(rate)}}" wx:key="index">
+        <view class="iconfont icon-xingxing {{item == 1 ? 'light' : ''}}"></view>
+      </block>
+    </view>
+    <view class="star_score">{{rate}}</view>
+  </view>
+</template>

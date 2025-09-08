@@ -1,0 +1,11 @@
+<!--pages/more-movie/index.wxml-->
+<import src="../../templates/movie-template"/>
+<!-- vh 相对视口的1% -->
+<scroll-view scroll-y="true" style="height: 100vh;" bindscrolltolower="loadMore">
+  <view class="movie_list">
+    <block wx:for="{{moreData}}" wx:key="index">
+      <template is="movieItem" data="{{...item}}"/>
+    </block>
+  </view>
+  <view style="text-align: center;" hidden="{{hidden}}">加载中...</view>
+</scroll-view>

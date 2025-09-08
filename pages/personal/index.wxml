@@ -1,0 +1,50 @@
+<!--pages/personal/index.wxml-->
+<view>
+  <!-- 登录页面 -->
+  <block wx:if="{{canIUseNickname && canIUseGetUserProfile && !hasUserInfo}}">
+    <!-- 头像 -->
+    <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvator">
+      <image src="{{userInfo.avatarURL}}" class="avatar" />
+    </button>
+    <!-- 昵称 -->
+    <view class="nickname-wrapper">
+      <text class="nickname-label">昵称 ： </text>
+      <input type="nickname" placeholder="请输入用户昵称" bind:change="onInputChange" />
+    </view>
+  </block>
+  <block wx:else>
+    <view class="userinfo">
+      <image class="userinfo-avatar" src="{{userInfo.avatarURL}}" mode="cover" />
+      <text>{{userInfo.nickName}}</text>
+    </view>
+    <view class="info">
+      <view class="section">
+        <text>国家</text>
+        <text>中国</text>
+      </view>
+
+      <picker bindchange="handleChangeProvince" range="{{provinces}}" value="{{userInfo.province}}">
+        <view class="section">
+          <text>省份</text>
+          <view>{{provinces[userInfo.province]}}</view>
+        </view>
+      </picker>
+
+      <!-- <picker bindchange="handleChangeCity" range="{{cities[userInfo.province]}}" value="{{userInfo.city}}">
+        <view class="section">
+          <text>城市</text>
+          <view>{{cities[userInfo.province][userInfo.city]}}</view>
+        </view>
+      </picker> -->
+
+      <picker mode="region" bindchange="bindRegionChange" value="{{userInfo.region}}" custom-item="{{customItem}}">
+        <view class="section">
+          <text>区域</text>
+          <view>{{userInfo.region[0]}}-{{userInfo.region[1]}}-{{userInfo.region[2]}}</view>
+        </view>
+      </picker>
+
+
+    </view>
+  </block>
+</view>

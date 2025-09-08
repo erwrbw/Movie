@@ -1,0 +1,21 @@
+<!--pages/search/index.wxml-->
+<import src="../../templates/movie-template"/>
+<view>
+  <!-- 搜索输入 -->
+  <view class="search_box">
+    <view class="search_content">
+      <icon class="search_icon" type="search" size="13" />
+      <input type="text" class="search_input" placeholder="搜索" confirm-type="search" bindconfirm="searchMovie" value="{{searchContent}}"/>
+    </view>
+    <text class="cancel" bind:tap="cancelSearch">取消</text>
+  </view>
+
+  <!-- 展示列表 -->
+  <scroll-view class="movie_scroll" scroll-y="true" style="height: {{scrollHeight}}px;">
+    <view class="movie_list">
+      <block wx:for="{{serachData}}" wx:key="index">
+        <template is="movieItem" data="{{...item}}"/>
+      </block>
+    </view>
+  </scroll-view>
+</view>
